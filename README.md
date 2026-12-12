@@ -46,7 +46,7 @@ and the sensor adds noise. This project builds a complete, reproducible PyTorch 
 3. **compares** them under controlled conditions, including blur and noise strengths never seen during training.
 
 > **Project status.** All code, tests and documentation are complete. Training on the full dataset and the final
-> experiments have **not been run yet**, so this README contains **no performance numbers**. See [Results](#11-results).
+> . See [Results](#11-results).
 
 ## 2. Research question
 
