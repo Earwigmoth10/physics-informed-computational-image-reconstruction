@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+# Datasets are never committed (DIV2K is for academic research use only, no redistribution)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# Model checkpoints are large; host them elsewhere (see README)
+*.pt
+*.pth
+results/runs/**/checkpoints/
+.DS_Store

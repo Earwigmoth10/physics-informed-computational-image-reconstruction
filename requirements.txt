@@ -1,0 +1,14 @@
+# Developed and unit-tested with Python 3.12, torch 2.15.0, numpy 2.5.4, pillow 13.0, pyyaml 6.0.3,
+# matplotlib 3.11.2, pandas 3.0.6, scipy 1.18.1, tqdm 4.70, scikit-image 0.26.0, pytest 9.2.0 (CPU only).
+# Lower bounds below are what the code is written for; run `pip freeze` on your machine before publishing.
+torch>=2.2
+numpy>=1.26
+pillow>=10.0
+pyyaml>=6.0
+matplotlib>=3.8
+pandas>=2.1
+scipy>=1.11
+tqdm>=4.66
+# Used only by the tests (cross-checks SSIM) and by scripts/make_demo_images.py
+scikit-image>=0.22
+pytest>=8.0

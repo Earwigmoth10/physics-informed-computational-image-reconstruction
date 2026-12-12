@@ -1,0 +1,24 @@
+# Tiny settings ONLY to check that the pipeline runs end to end. Results from this config are meaningless.
+_base_: config.yaml
+data:
+  raw_dir: data/raw/demo
+  patch_size: 64
+  patches_per_image: 4
+  val_crop: 128
+  test_crop: 128
+  num_workers: 0
+  analysis_images: 8
+model: {base_channels: 8, depth: 2}
+training:
+  epochs: 3
+  batch_size: 8
+  progress_bar: false
+  early_stopping: {patience: 5, min_delta: 0.0}
+evaluation:
+  tune_max_images: 3
+  wiener_K: [0.001, 0.01]
+  rl_iterations: [5, 10]
+  bootstrap_samples: 200
+experiments:
+  lambdas: [0.1]
+  seeds: [0]

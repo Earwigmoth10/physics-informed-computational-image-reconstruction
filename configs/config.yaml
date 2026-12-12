@@ -1,0 +1,72 @@
+# Main configuration. Every important parameter lives here.
+seed: 42
+
+data:
+  raw_dir: data/raw/DIV2K          # put DIV2K_train_HR and DIV2K_valid_HR images here (any subfolders)
+  processed_dir: data/processed    # splits.json is written here
+  extensions: [".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"]
+  # Split at the ORIGINAL-IMAGE level, before any patching or degradation.
+  # train/val fractions are rounded; the test set gets the remainder.
+  split: {train: 0.7778, val: 0.1111}
+  color: grayscale                 # grayscale | rgb
+  patch_size: 128                  # training patch (pixels)
+  patches_per_image: 8             # random patches drawn from each train image per epoch
+  val_crop: 256                    # fixed centre crop used for validation
+  test_crop: 512                   # fixed centre crop used for testing (null = full image)
+  augment: true                    # flips + 90-degree rotations, training only
+  num_workers: 2
+  analysis_images: 100             # how many images to use for the Phase 3 statistics
+
+degradation:
+  clip: true                       # clip observed image to [0, 1] after adding noise
+  train:                           # ranges sampled uniformly per training sample
+    blur_sigma: [0.5, 3.0]         # Gaussian PSF std in pixels
+    noise_sigma: [0.01, 0.08]      # noise std on the [0, 1] intensity scale
+    p_skip_blur: 0.15              # chance of a noise-only sample
+    p_skip_noise: 0.15             # chance of a blur-only sample
+
+model:
+  base_channels: 32
+  depth: 3                         # number of down-sampling stages
+  residual: true                   # network predicts a correction added to the input
+
+training:
+  epochs: 60
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  scheduler: {name: cosine, min_lr: 0.000001}   # name: cosine | plateau
+  grad_clip: 1.0
+  early_stopping: {patience: 12, min_delta: 0.0001}
+  monitor: val_psnr                # model selection metric on the VALIDATION set (higher is better)
+  deterministic: true
+  progress_bar: true
+
+loss:
+  rec_type: l1                     # l1 | l2
+  physics:
+    lambda: 0.1                    # weight of the data-consistency term (Model B only)
+    dc_type: l1                    # l1 | l2
+
+evaluation:
+  # Levels are (blur_sigma, noise_sigma). "seen" is computed automatically from the training ranges.
+  levels:
+    - {name: blur1.0,       blur_sigma: 1.0, noise_sigma: 0.0}
+    - {name: blur2.0,       blur_sigma: 2.0, noise_sigma: 0.0}
+    - {name: noise0.02,     blur_sigma: 0.0, noise_sigma: 0.02}
+    - {name: noise0.05,     blur_sigma: 0.0, noise_sigma: 0.05}
+    - {name: comb1.5_0.03,  blur_sigma: 1.5, noise_sigma: 0.03}
+    - {name: comb2.5_0.05,  blur_sigma: 2.5, noise_sigma: 0.05}
+    - {name: blur4.0,       blur_sigma: 4.0, noise_sigma: 0.0}
+    - {name: noise0.12,     blur_sigma: 0.0, noise_sigma: 0.12}
+    - {name: comb4.0_0.12,  blur_sigma: 4.0, noise_sigma: 0.12}
+  test_seed: 1234                  # fixed seed so every method sees identical noise
+  val_seed: 777                    # used for validation / classical-parameter tuning
+  tune_max_images: 20              # validation images used to tune classical parameters
+  wiener_K: [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1]
+  rl_iterations: [5, 10, 20, 40]
+  bootstrap_samples: 2000
+
+experiments:
+  lambdas: [0.01, 0.03, 0.1, 0.3, 1.0]
+  seeds: [0, 1, 2]
