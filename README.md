@@ -72,8 +72,9 @@ $H(f) = \exp(-2\pi^2\sigma_b^2 |f|^2)$. High spatial frequencies (fine detail) a
 Naively dividing by $H(f)$ therefore amplifies noise enormously: the problem is *ill-posed*.
 
 <p align="center">
-  <img src="results/figures/degradation/otf_gaussian_psf.png" width="46%" alt="Gaussian PSF transfer function for several blur strengths">
-  <img src="results/figures/degradation/degradation_example.png" width="52%" alt="Original, blurred, noisy and combined degraded image">
+ <img width="998" height="1348" alt="degradation_grid" src="https://github.com/user-attachments/assets/68c77307-6a79-408e-acef-b94b3ac47cf5" />
+  <img width="1547" height="384" alt="degradation_example" src="https://github.com/user-attachments/assets/6eab3171-185c-4b57-9fe4-e87e72377135" />
+
 </p>
 <p align="center"><em>Left: transfer function of the Gaussian PSF; larger σ<sub>b</sub> removes detail at lower frequencies.
 Right: original, blur only, noise only, and the combined observation y (real output of this repository's code, sample image from scikit-image).</em></p>
