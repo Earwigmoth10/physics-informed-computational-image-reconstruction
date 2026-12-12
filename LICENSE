@@ -1,6 +1,10 @@
 MIT License
 
+<<<<<<< HEAD
 Copyright (c) 2026 Laiba Aamir
+=======
+Copyright (c) 2026 craftsman
+>>>>>>> a24ae210489c79f8015a467055041e841fbd4adf
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,6 +23,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<<<<<<< HEAD
 
 Note: this licence covers the code only. The DIV2K images are NOT covered and
 are not included; see data/README.md.
+=======
+>>>>>>> a24ae210489c79f8015a467055041e841fbd4adf
