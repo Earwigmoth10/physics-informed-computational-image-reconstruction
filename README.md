@@ -116,7 +116,8 @@ restores resolution, and skip connections carry fine detail across. The network 
 input (residual learning), with its output layer zero-initialised so it starts as the identity map.
 
 <p align="center">
-  <img width="1774" height="887" alt="U-Net Encoder-Decoder Architecture" src="https://github.com/user-attachments/assets/54325a12-155f-4099-8c39-cf6a9d48f11d" />
+  <img width="1672" height="760" alt="Physics-Informed U-Net Reconstruction Diagram" src="https://github.com/user-attachments/assets/a546d125-d5f7-4aa8-aded-e799335ed83a" />
+
 
 </p>
 <p align="center"><em>Conceptual illustration of the architecture (AI-generated for explanation; contains no experimental data).</em></p>
@@ -134,7 +135,8 @@ $$\mathcal{L}_B = \underbrace{\lVert \hat{x} - x \rVert_1}_{\text{reconstruction
 - **Known caveat**: $y$ contains noise, so a large λ can push the network to reproduce noise. λ is therefore chosen on the validation set only.
 
 <p align="center">
-  <img width="1916" height="821" alt="Physics-Informed Loss Flowchart" src="https://github.com/user-attachments/assets/d41d7938-aa02-4b29-9c40-dccd81d90adf" />
+ <img width="1916" height="727" alt="Physics-Informed Loss Flowchart" src="https://github.com/user-attachments/assets/31a05f53-ffa0-4691-8069-a48f480ac154" />
+
 
 </p>
 <p align="center"><em>Conceptual illustration of the physics-informed loss (AI-generated for explanation; contains no experimental data).</em></p>
